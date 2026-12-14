@@ -45,7 +45,8 @@ def fern_main() -> int:
     payload = fern_sentence_bytes()
     sentence = fern_sentence_checked(payload)
     fern_deliver(payload)
-    sys.stdout.write(sentence + "\n")
+    # One trailing newline for the terminal; entry.txt stays untouched.
+    sys.stdout.write(sentence.rstrip("\n") + "\n")
     return 0
 
 
